@@ -75,15 +75,24 @@
   }
 
   function setCloudStatus(text, isError = false) {
-    let status = document.getElementById("cloudStatus");
-    if (!status) {
-      status = document.createElement("div");
-      status.id = "cloudStatus";
-      document.body.appendChild(status);
-    }
-    status.textContent = text;
-    status.classList.toggle("error", isError);
+  let status = document.getElementById("cloudStatus");
+
+  if (!status) {
+    status = document.createElement("div");
+    status.id = "cloudStatus";
+    document.body.appendChild(status);
   }
+
+  status.textContent = text;
+  status.classList.toggle("error", isError);
+  status.style.bottom = "76px";
+
+  clearTimeout(status.hideTimer);
+
+  if (!isError) {
+    status.hideTimer = setTimeout(() => status.remove(), 2000);
+  }
+}
 
   function readLocalJson(key, fallback) {
     try {
