@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "GymTracker",
+  "short_name": "GymTracker",
+  "description": "Registra tus entrenamientos, ejercicios y progreso.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10110f",
+  "theme_color": "#10110f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

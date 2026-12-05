@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10110f">
+
+    <title>GymTracker | Tu progreso</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">G</span>
+                <span>GYM<span class="highlight">TRACKER</span></span>
+            </div>
+
+            <nav class="navigation">
+                <a href="#" class="nav-link active">▦ Dashboard</a>
+                <a href="#" class="nav-link">▣ Entrenamientos</a>
+                <a href="#" class="nav-link">♧ Ejercicios</a>
+                <a href="#" class="nav-link">↗ Estadísticas</a>
+                <a href="#" class="nav-link">⚙ Ajustes</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>VERSIÓN 1.0</p>
+                <span>Construye tu progreso.</span>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">TU ESPACIO PERSONAL</p>
+                    <h1>Dashboard<span class="highlight">.</span></h1>
+                </div>
+
+                <div class="user-avatar" id="userAvatar">U</div>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow" id="welcomeMessage">BIENVENIDO DE NUEVO</p>
+                    <h2>Hoy es un buen día para mejorar.</h2>
+                    <p class="muted">Cada entrenamiento cuenta. Cada repetición suma.</p>
+                </div>
+
+                <button class="primary-button" id="newWorkout">
+                    + Nuevo entrenamiento
+                </button>
+            </section>
+
+            <!-- ESTADÍSTICAS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <p class="stat-label">ENTRENAMIENTOS</p>
+                    <h3 id="totalWorkouts">0</h3>
+                    <span class="stat-description">Sesiones registradas</span>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">EJERCICIOS</p>
+                    <h3 id="totalExercises">0</h3>
+                    <span class="stat-description">Ejercicios registrados</span>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">VOLUMEN TOTAL</p>
+                    <h3 id="totalVolume">0 <small>kg</small></h3>
+                    <span class="stat-description">Peso × repeticiones</span>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">RÉCORDS</p>
+                    <h3 id="totalRecords">0</h3>
+                    <span class="stat-description">Mejores marcas</span>
+                </article>
+
+            </section>
+
+            <!-- ENTRENAMIENTOS -->
+            <section class="content-grid">
+
+                <article class="panel workout-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">ACTIVIDAD</p>
+                            <h2>Últimos entrenamientos</h2>
+                        </div>
+                        <span class="panel-icon">↗</span>
+                    </div>
+
+                    <div id="workoutList" class="empty-state">
+                        <div class="empty-icon">🏋️</div>
+                        <h3>Tu progreso empieza aquí</h3>
+                        <p>Aún no has registrado ningún entrenamiento.</p>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">OBJETIVOS</p>
+                            <h2>Tu siguiente nivel</h2>
+                        </div>
+                    </div>
+
+                    <div class="goal-content">
+                        <div class="goal-icon">🎯</div>
+                        <h3>El primer paso es empezar.</h3>
+                        <p>Registra tus entrenamientos y comienza a construir tu historial.</p>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- AJUSTES -->
+            <section id="settingsView" class="settings-view" style="display: none;">
+
+                <div class="settings-header">
+                    <p class="eyebrow">PERSONALIZA TU EXPERIENCIA</p>
+                    <h2>Ajustes<span class="highlight">.</span></h2>
+                    <p class="muted">Configura GymTracker a tu manera.</p>
+                </div>
+
+                <div class="settings-container">
+
+                    <article class="panel settings-panel">
+                        <div class="panel-header">
+                            <h2>👤 Perfil</h2>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="userName">Nombre de usuario</label>
+                            <input type="text" id="userName" placeholder="Tu nombre">
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="userWeight">Peso corporal (kg)</label>
+                            <input type="number" id="userWeight" placeholder="Ej. 75">
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="userHeight">Altura (cm)</label>
+                            <input type="number" id="userHeight" placeholder="Ej. 178">
+                        </div>
+                    </article>
+
+                    <article class="panel settings-panel">
+                        <div class="panel-header">
+                            <h2>⚙️ Preferencias</h2>
+                        </div>
+                        <div class="setting-item">
+                            <label for="themeSelect">Tema de la aplicación</label>
+                            <select id="themeSelect">
+                                <option value="dark">Oscuro</option>
+                                <option value="light">Claro</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="defaultRest">Descanso predeterminado</label>
+                            <select id="defaultRest">
+                                <option value="60">1 minuto</option>
+                                <option value="90" selected>1 minuto y 30 segundos</option>
+                                <option value="120">2 minutos</option>
+                                <option value="180">3 minutos</option>
+                            </select>
+                        </div>
+                    </article>
+
+                    <article class="panel settings-panel">
+                        <div class="panel-header">
+                            <h2>💾 Datos</h2>
+                        </div>
+
+                        <p class="muted">Gestiona tus datos de entrenamiento.</p>
+
+                        <button class="primary-button" id="saveSettings">
+                            Guardar ajustes
+                        </button>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <footer>
+                <p>GYMTRACKER © 2026 — BUILT FOR PROGRESS.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
