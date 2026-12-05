@@ -1,4 +1,4 @@
-const CACHE_NAME = "gymtracker-v2";
+const CACHE_NAME = "gymtracker-v3";
 
 const APP_SHELL = [
   "./",
@@ -6,7 +6,8 @@ const APP_SHELL = [
   "./style.css",
   "./script.js",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./database.js"
 ];
 
 self.addEventListener("install", (event) => {
