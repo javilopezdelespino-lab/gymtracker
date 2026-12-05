@@ -177,11 +177,9 @@ function setCloudStatus(text, isError = false) {
   function enqueueSync(task) {
     syncQueue = syncQueue.then(task).then(() => {
       syncError = null;
-      setCloudStatus("Sincronizado con la nube");
     }).catch(error => {
       syncError = error;
       console.error("Error al sincronizar GymTracker:", error);
-      setCloudStatus("No se pudo sincronizar. Revisa tu conexión.", true);
     });
   }
 
@@ -309,7 +307,6 @@ function setCloudStatus(text, isError = false) {
       app.style.display = "";
       enableLocalStorageSync();
       loadExistingApp();
-      setCloudStatus("Conectado a la nube");
     } catch (error) {
       console.error("No se pudieron cargar los datos de GymTracker:", error);
       showMessage(`No se pudieron cargar tus datos: ${error.message}`, true);
