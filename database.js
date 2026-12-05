@@ -74,23 +74,23 @@
     message.classList.toggle("error", isError);
   }
 
-  function setCloudStatus(text, isError = false) {
-  let status = document.getElementById("cloudStatus");
+ function setCloudStatus(text, isError = false) {
+  const status = document.getElementById("cloudStatus");
 
-  if (!status) {
-    status = document.createElement("div");
-    status.id = "cloudStatus";
-    document.body.appendChild(status);
+  // Cuando todo va bien, quitamos el aviso y no mostramos otro.
+  if (!isError) {
+    status?.remove();
+    return;
   }
 
-  status.textContent = text;
-  status.classList.toggle("error", isError);
-  status.style.bottom = "76px";
+  // Si hay un error, lo dejamos visible.
+  const errorStatus = status || document.createElement("div");
+  errorStatus.id = "cloudStatus";
+  errorStatus.textContent = text;
+  errorStatus.classList.add("error");
 
-  clearTimeout(status.hideTimer);
-
-  if (!isError) {
-    status.hideTimer = setTimeout(() => status.remove(), 2000);
+  if (!status) {
+    document.body.appendChild(errorStatus);
   }
 }
 
