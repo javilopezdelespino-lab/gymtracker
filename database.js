@@ -74,24 +74,22 @@
     message.classList.toggle("error", isError);
   }
 
- function setCloudStatus(text, isError = false) {
-  const status = document.getElementById("cloudStatus");
+function setCloudStatus(text, isError = false) {
+  let status = document.getElementById("cloudStatus");
 
-  // Cuando todo va bien, quitamos el aviso y no mostramos otro.
   if (!isError) {
     status?.remove();
     return;
   }
 
-  // Si hay un error, lo dejamos visible.
-  const errorStatus = status || document.createElement("div");
-  errorStatus.id = "cloudStatus";
-  errorStatus.textContent = text;
-  errorStatus.classList.add("error");
-
   if (!status) {
-    document.body.appendChild(errorStatus);
+    status = document.createElement("div");
+    status.id = "cloudStatus";
+    document.body.appendChild(status);
   }
+
+  status.textContent = text;
+  status.classList.add("error");
 }
 
   function readLocalJson(key, fallback) {
