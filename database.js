@@ -242,17 +242,7 @@
     const remoteWorkouts = (workoutResult.data || [])
       .map(row => row.data)
       .filter(Boolean);
-    const localWorkouts = readLocalJson("gymWorkouts", []);
-    const remoteIds = new Set(remoteWorkouts.map(item => String(item.id)));
-    const localOnly = localWorkouts.filter(item => !remoteIds.has(String(item.id)));
-    const mergedWorkouts = [...remoteWorkouts, ...localOnly];
-
-    if (localOnly.length) {
-      const { error } = await supabaseClient
-        .from("gym_workouts")
-        .upsert(localOnly.map(workoutRow), { onConflict: "user_id,id" });
-      if (error) throw error;
-    }
+    const mergedWorkouts = remoteWorkouts;
 
     const localSettings = readLocalJson("gymTrackerSettings", {});
     const profile = profileResult.data;
